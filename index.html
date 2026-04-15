@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BGG COLLECTION RANDOMIZER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">BGG COLLECTION RANDOMIZER</h1>
+            <p class="subtitle">FIND YOUR NEXT GAME</p>
+        </header>
+
+        <main class="main-content">
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="username" class="input-label">BGG USERNAME</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        class="input-field" 
+                        placeholder="ENTER YOUR USERNAME"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="playerCount" class="input-label">PLAYER COUNT</label>
+                        <input 
+                            type="number" 
+                            id="playerCount" 
+                            class="input-field number-input" 
+                            placeholder="1"
+                            min="1"
+                            max="20"
+                            value="2"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="maxPlaytime" class="input-label">MAX PLAYTIME (MIN)</label>
+                        <input 
+                            type="number" 
+                            id="maxPlaytime" 
+                            class="input-field number-input" 
+                            placeholder="60"
+                            min="5"
+                            max="480"
+                            value="60"
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <section class="button-section">
+                <button id="chooseButton" class="choose-button">
+                    CHOOSE MY GAME
+                </button>
+            </section>
+
+            <section class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-text">FETCHING YOUR COLLECTION...</div>
+                <div class="loading-dots">
+                    <span class="dot">•</span>
+                    <span class="dot">•</span>
+                    <span class="dot">•</span>
+                </div>
+            </section>
+
+            <section class="result-section" id="resultSection" style="display: none;">
+                <div class="winner-announcement">
+                    <div class="winner-text">YOUR GAME IS:</div>
+                </div>
+                <div class="game-result" id="gameResult">
+                    <div class="game-info">
+                        <h2 class="game-title" id="gameTitle"></h2>
+                        <div class="game-details" id="gameDetails"></div>
+                    </div>
+                    <div class="game-thumbnail" id="gameThumbnail"></div>
+                </div>
+                <button id="playAgainButton" class="play-again-button">
+                    CHOOSE AGAIN
+                </button>
+            </section>
+
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="error-message" id="errorMessage"></div>
+                <button id="tryAgainButton" class="try-again-button">
+                    TRY AGAIN
+                </button>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p class="footer-text">POWERED BY BOARDGAMEGEEK API</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
