@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bgg-orange: #FF4500;
+}
+
+/* Custom Brutalist Utilities */
+@layer utilities {
+  .brutalist-border {
+    border: 4px solid black;
+  }
+
+  .brutalist-shadow {
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  }
+}

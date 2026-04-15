@@ -1,60 +1,59 @@
-# BGG Collection Randomizer
+# BggRandomGame
 
-A brutalist-styled web app that randomly selects a board game from your BoardGameGeek collection based on player count and playtime preferences.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
 
-## 🎯 Features
+## Development server
 
-- **Random Game Selection**: Chooses a game from your BGG collection
-- **Smart Filtering**: Filters by player count and maximum playtime
-- **Brutalist Design**: Heavy black borders, orange backgrounds, bold typography
-- **No Dependencies**: Pure HTML, CSS, and JavaScript
-- **Error Handling**: Graceful handling of API issues and invalid inputs
+To start a local development server, run:
 
-## 🚀 Quick Start
+```bash
+ng serve
+```
 
-1. Clone or download this repository
-2. Open `index.html` in your web browser
-3. Enter your BGG username
-4. Set your player count and max playtime
-5. Click "CHOOSE MY GAME" to get a random selection
+Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## 📋 Requirements
+## Code scaffolding
 
-- Modern web browser (Chrome, Firefox, Safari, Edge)
-- Internet connection for BGG API access
-- Valid BoardGameGeek account with games marked as "owned"
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
 
-## 🎮 How It Works
+```bash
+ng generate component component-name
+```
 
-1. Enter your BGG username in the input field
-2. Specify the number of players and maximum acceptable playtime
-3. Click the massive "CHOOSE MY GAME" button
-4. The app fetches your collection from BGG's API
-5. Games are filtered based on your criteria
-6. A random game is selected and displayed with a winner animation
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-## ⚠️ Important Notes
+```bash
+ng generate --help
+```
 
-- The BGG API may have delays (2-5 seconds) for requests
-- Only games marked as "owned" in your collection will be considered
-- Player count filtering uses the game's published min/max player ranges
-- Playtime is approximate and based on BGG's published times
+## Building
 
-## 🛠️ Technical Details
+To build the project run:
 
-- **API**: BoardGameGeek XML API 2
-- **Styling**: Pure CSS with brutalist design principles
-- **Logic**: Vanilla JavaScript with DOMParser for XML handling
-- **Design**: Inspired by brutalist web design with #FF4500 orange accents
+```bash
+ng build
+```
 
-## 📄 License
+This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-MIT License - see [LICENSE](LICENSE) file for details.
+## Running unit tests
 
-## 🤝 Contributing
+To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
 
-This is a rapid prototype project. Feel free to submit issues or pull requests for improvements.
+```bash
+ng test
+```
 
----
+## Running end-to-end tests
 
-**Built with ❤️ for board game enthusiasts**
+For end-to-end (e2e) testing, run:
+
+```bash
+ng e2e
+```
+
+Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+
+## Additional Resources
+
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
