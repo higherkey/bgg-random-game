@@ -77,7 +77,8 @@ class BGGRandomizer {
         }
     }
 
-    async fetchGameCollection(username) {
+    async fetchGameCollection(username, retryCount = 0) {
+        const maxRetries = 3;
         const apiUrl = `https://boardgamegeek.com/xmlapi2/collection?username=${encodeURIComponent(username)}&own=1`;
         
         try {
@@ -91,9 +92,12 @@ class BGGRandomizer {
             
             // Check if API is still processing (returns empty response for new requests)
             if (xmlText.trim() === '' || xmlText.includes('<message>')) {
+                if (retryCount >= maxRetries) {
+                    throw new Error('BGG API IS TAKING TOO LONG TO RESPOND. PLEASE TRY AGAIN LATER.');
+                }
                 // Wait and retry
                 await this.delay(3000);
-                return this.fetchGameCollection(username);
+                return this.fetchGameCollection(username, retryCount + 1);
             }
 
             this.parseXMLResponse(xmlText);
@@ -171,9 +175,21 @@ class BGGRandomizer {
         this.gameDetails.textContent = details;
         
         if (game.thumbnail) {
-            this.gameThumbnail.innerHTML = `<img src="${game.thumbnail}" alt="${game.name}" />`;
+            const img = document.createElement('img');
+            img.src = game.thumbnail;
+            img.alt = game.name;
+            img.onload = () => {
+                this.gameThumbnail.setAttribute('aria-label', `Thumbnail image of ${game.name}`);
+            };
+            img.onerror = () => {
+                this.gameThumbnail.innerHTML = '<div style="color: #666; font-size: 0.9rem;">IMAGE FAILED TO LOAD</div>';
+                this.gameThumbnail.setAttribute('aria-label', 'Game thumbnail failed to load');
+            };
+            this.gameThumbnail.innerHTML = '';
+            this.gameThumbnail.appendChild(img);
         } else {
             this.gameThumbnail.innerHTML = '<div style="color: #666; font-size: 0.9rem;">NO IMAGE AVAILABLE</div>';
+            this.gameThumbnail.setAttribute('aria-label', 'No game thumbnail available');
         }
         
         this.resultSection.style.display = 'block';

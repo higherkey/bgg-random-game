@@ -61,16 +61,16 @@
                 </button>
             </section>
 
-            <section class="loading-section" id="loadingSection" style="display: none;">
+            <section class="loading-section" id="loadingSection" style="display: none;" role="status" aria-live="polite">
                 <div class="loading-text">FETCHING YOUR COLLECTION...</div>
-                <div class="loading-dots">
+                <div class="loading-dots" aria-hidden="true">
                     <span class="dot">•</span>
                     <span class="dot">•</span>
                     <span class="dot">•</span>
                 </div>
             </section>
 
-            <section class="result-section" id="resultSection" style="display: none;">
+            <section class="result-section" id="resultSection" style="display: none;" role="status" aria-live="polite">
                 <div class="winner-announcement">
                     <div class="winner-text">YOUR GAME IS:</div>
                 </div>
@@ -79,14 +79,14 @@
                         <h2 class="game-title" id="gameTitle"></h2>
                         <div class="game-details" id="gameDetails"></div>
                     </div>
-                    <div class="game-thumbnail" id="gameThumbnail"></div>
+                    <div class="game-thumbnail" id="gameThumbnail" role="img" aria-label="Game thumbnail"></div>
                 </div>
                 <button id="playAgainButton" class="play-again-button">
                     CHOOSE AGAIN
                 </button>
             </section>
 
-            <section class="error-section" id="errorSection" style="display: none;">
+            <section class="error-section" id="errorSection" style="display: none;" role="alert" aria-live="assertive">
                 <div class="error-message" id="errorMessage"></div>
                 <button id="tryAgainButton" class="try-again-button">
                     TRY AGAIN
