@@ -1,13 +1,16 @@
 import { TestBed } from '@angular/core/testing';
+import { BggCollectionService } from './bgg-collection';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
-import { BggCollection } from './bgg-collection';
-
-describe('BggCollection', () => {
-  let service: BggCollection;
+describe('BggCollectionService', () => {
+  let service: BggCollectionService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(BggCollection);
+    TestBed.configureTestingModule({
+      providers: [BggCollectionService, provideHttpClient(), provideHttpClientTesting()]
+    });
+    service = TestBed.inject(BggCollectionService);
   });
 
   it('should be created', () => {
