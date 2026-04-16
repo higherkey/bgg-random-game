@@ -48,12 +48,14 @@ body {
 }
 
 .title {
-    font-size: 2.5rem;
-    letter-spacing: 3px;
-    margin-bottom: 10px;
-    text-shadow: 2px 2px 0px #000000;
+    font-size: 3.5rem;
+    letter-spacing: -2px;
+    margin-bottom: 5px;
+    text-shadow: 4px 4px 0px #000000;
     color: #FF4500;
+    transform: rotate(-1deg);
 }
+
 
 .subtitle {
     font-size: 1.2rem;
@@ -233,9 +235,20 @@ body {
 }
 
 @keyframes flash {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.1); background-color: #000000; color: #FF4500; }
 }
+
+/* Heroic Animation for the Winner Result */
+.hero-winner {
+    animation: heroScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes heroScale {
+    0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
 
 .game-result {
     display: grid;

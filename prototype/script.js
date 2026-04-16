@@ -78,17 +78,18 @@ class BGGRandomizer {
     }
 
     async fetchGameCollection(username, retryCount = 0) {
-        const maxRetries = 3;
-        const apiUrl = `https://boardgamegeek.com/xmlapi2/collection?username=${encodeURIComponent(username)}&own=1`;
+        const apiUrl = `https://boardgamegeek.com/xmlapi2/collection?username=${encodeURIComponent(username)}&own=1&stats=1`;
+        const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(apiUrl)}`;
         
         try {
-            const response = await fetch(apiUrl);
+            const response = await fetch(proxyUrl);
             
             if (!response.ok) {
-                throw new Error(`HTTP ERROR: ${response.status}`);
+                throw new Error(`PROXY ERROR: ${response.status}`);
             }
 
-            const xmlText = await response.text();
+            const data = await response.json();
+            const xmlText = data.contents;
             
             // Check if API is still processing (returns empty response for new requests)
             if (xmlText.trim() === '' || xmlText.includes('<message>')) {
@@ -131,15 +132,17 @@ class BGGRandomizer {
             const playtimeElement = item.querySelector('playingtime');
             
             if (nameElement) {
+                const statsElement = item.querySelector('stats');
                 this.gameCollection.push({
-                    id: item.getAttribute('id'),
-                    name: nameElement.getAttribute('value') || 'UNKNOWN GAME',
-                    thumbnail: thumbnailElement ? thumbnailElement.getAttribute('value') : null,
-                    minPlayers: minPlayersElement ? parseInt(minPlayersElement.getAttribute('value')) : 1,
-                    maxPlayers: maxPlayersElement ? parseInt(maxPlayersElement.getAttribute('value')) : 1,
-                    playtime: playtimeElement ? parseInt(playtimeElement.getAttribute('value')) : 30
+                    id: item.getAttribute('objectid'),
+                    name: nameElement.textContent || 'UNKNOWN GAME',
+                    thumbnail: thumbnailElement ? thumbnailElement.textContent : null,
+                    minPlayers: statsElement ? parseInt(statsElement.getAttribute('minplayers')) : 1,
+                    maxPlayers: statsElement ? parseInt(statsElement.getAttribute('maxplayers')) : 1,
+                    playtime: statsElement ? parseInt(statsElement.getAttribute('playingtime')) : 30
                 });
             }
+
         });
 
         if (this.gameCollection.length === 0) {
@@ -193,6 +196,8 @@ class BGGRandomizer {
         }
         
         this.resultSection.style.display = 'block';
+        this.resultSection.classList.add('hero-winner');
+
         
         // Scroll to result
         this.resultSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
