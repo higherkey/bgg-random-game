@@ -1,59 +1,36 @@
-# BggRandomGame
+# Analog Anarchy
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+> A board game randomizer that picks your next play from your BoardGameGeek collection, filtered by player count and playtime.
 
-## Development server
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=flat-square)](https://higherkey.github.io/bgg-random-game/)
 
-To start a local development server, run:
+## Background
 
-```bash
-ng serve
-```
+Stop arguing about what to play tonight. Analog Anarchy connects to the [BoardGameGeek XML API](https://boardgamegeek.com/wiki/page/BGG_XML_API2) and randomly selects a game from your collection that matches your group size and available time.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Install
 
 ```bash
-ng generate component component-name
+git clone https://github.com/higherkey/bgg-random-game.git
+cd bgg-random-game
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Usage
 
 ```bash
-ng generate --help
+ng serve        # Start development server at localhost:4200
+ng build        # Build for production (outputs to dist/)
 ```
 
-## Building
+## Tech Stack
 
-To build the project run:
+- **Framework**: Angular v21 + Angular SSR
+- **Styling**: Tailwind CSS v4
+- **Data**: BoardGameGeek XML API2 via `fast-xml-parser`
+- **Testing**: Vitest
+- **Deployment**: GitHub Pages
 
-```bash
-ng build
-```
+## License
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+MIT
