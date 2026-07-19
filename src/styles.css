@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Zilla+Slab:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-table-green: #285A41;
+  --color-bone-white: #F9F6EE;
+  --color-charcoal: #2B2B2B;
+  --color-component-yellow: #FFD166;
+  --color-velvet-purple: #5A189A;
+  
+  --font-rulebook: 'Zilla Slab', serif;
+  --font-data: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-table-green text-charcoal font-data overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .felt-texture {
+    /* Subtle noise/felt texture generator pattern */
+    background-color: var(--color-table-green);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+  }
+
+  .card-stock {
+    @apply bg-bone-white;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter2)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .ambient-shadow {
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4), 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  .game-box-shadow {
+    box-shadow: -2px 0px 4px rgba(0,0,0,0.1), 0 8px 16px -4px rgba(0,0,0,0.4);
+  }
+}

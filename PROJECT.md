@@ -1,73 +1,33 @@
-# BGG Collection Randomizer - Project Documentation
+# ANALOG ARBITER
 
-## Overview
-A rapid prototype Single Page Application (SPA) that helps users randomly select a board game from their BoardGameGeek (BGG) collection based on specific criteria.
+A brutalist, high-performance Board Game Geek (BGG) collection randomizer designed to solve decision paralysis with maximum physical presence.
 
-## Design Philosophy
-**Brutalist Aesthetic**: Inspired by Isaac's portfolio design with:
-- Heavy black borders (4px+)
-- Bright orange backgrounds (#FF4500)
-- Bold, capitalized sans-serif fonts
-- Blocky, geometric layouts
-- High contrast visual hierarchy
+## Vision
+The project focuses on a "Styled Realism" approach—tactile, high-fidelity art direction that prioritizes physical presence and immersion.
 
-## Technical Architecture
+### Project Names
+- **Selected**: ANALOG ARBITER
+- **Wildcard Concepts**: THE DECIDER, CARDBOARD CHAOS, BRUTAL BOARD BROWSER, THE ORANGE BOX, ME PLE MONSTER, TABLETOP TYRANT.
 
-### Core Components
-1. **HTML Structure**: Semantic markup with accessibility in mind
-2. **CSS Styling**: Pure CSS with brutalist design principles
-3. **JavaScript Logic**: Vanilla JS for API integration and game selection
+## Technical Roadmap
 
-### API Integration
-- **Endpoint**: `https://boardgamegeek.com/xmlapi2/collection?username={username}&own=1`
-- **Format**: XML response parsed with DOMParser()
-- **Rate Limiting**: BGG API may queue requests (2-5 second delays)
+### Phase 1: Rapid Prototype (Current)
+- **Stack**: Vanilla HTML5, CSS3, JavaScript.
+- **Design**: Brutalist aesthetic, heavy black borders, #FF4500 (International Orange) highlights, monospace typography.
+- **API**: BoardGameGeek XML API 2 with CORS proxying.
 
-### Game Filtering Logic
-```javascript
-// Filter criteria
-minplayers <= playerCount <= maxplayers
-playingtime <= maxPlaytime
-```
+### Phase 2: Professional Web App (Planned)
+- **Stack**: Angular, TypeScript, TailwindCSS.
+- **Features**: Advanced filtering, local caching, meeple-based UI metaphors.
 
-## User Flow
-1. User enters BGG username
-2. User specifies player count and max playtime
-3. Click "CHOOSE MY GAME" button
-4. System fetches collection from BGG API
-5. Parse XML response into JavaScript array
-6. Filter games based on criteria
-7. Select random game from filtered results
-8. Display winner with animation
+### Phase 3: Immersive Engagement (Planned)
+- **Stack**: Three.js, Rapier.js (Physics).
+- **Features**: 3D workshop environment, physical dice rolls, interactive game boxes.
 
-## Error Handling Scenarios
-- Invalid BGG username
-- API rate limiting (queued requests)
-- Empty collection
-- No games match criteria
-- Network connectivity issues
+## Feature Tracking
+This project follows a strict feature-tracking workflow. As this is the main branch, this document serves as the permanent record of development logic and architecture.
 
-## File Structure
-```
-/
-├── index.html          # Main application structure
-├── style.css          # Brutalist styling
-├── script.js          # Core logic and API integration
-├── PROJECT.md         # This documentation file
-├── README.md          # User-facing documentation
-└── LICENSE            # MIT license
-```
-
-## Development Notes
-- No external dependencies required
-- Works entirely in the browser
-- Responsive design considerations
-- Progressive enhancement approach
-- Cross-browser compatibility testing needed
-
-## Future Enhancements
-- Game filtering by mechanics/categories
-- User preference memory
-- Collection statistics
-- Multiple game selection
-- Export/share functionality
+## API Integration Details
+- **Base URL**: `https://boardgamegeek.com/xmlapi2/collection`
+- **Required Params**: `username`, `own=1`, `stats=1`
+- **Parsing**: DOMParser-based XML extraction of `minplayers`, `maxplayers`, and `playingtime`.
